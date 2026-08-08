@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 Happy 22nd Birthday</title>
+    <meta name="description"
+        content="A magical birthday gift — a journey through a purple galaxy, made with love by your little sister.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💜</text></svg>">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============================================
+         BACKGROUND CANVAS — Persistent Galaxy
+         ============================================ -->
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+
+    <!-- ============================================
+         INTRO OVERLAY
+         Sequence: Black → Stars → Typewriter → Door → Enter
+         ============================================ -->
+    <div id="intro-overlay" role="region" aria-label="Introduction">
+        <canvas id="intro-canvas" aria-hidden="true"></canvas>
+
+        <!-- Typewriter text -->
+        <div id="intro-text-container">
+            <p id="intro-line" class="intro-line"></p>
+        </div>
+
+        <!-- The Door -->
+        <div id="door-container" class="hidden">
+            <!-- Butterflies around the door -->
+            <div class="butterflies-group" aria-hidden="true">
+                <div class="butterfly" style="--delay: 0s; --x: -180px; --y: -200px;">
+                    <div class="wing wing-left"></div>
+                    <div class="body-part"></div>
+                    <div class="wing wing-right"></div>
+                </div>
+                <div class="butterfly" style="--delay: 0.4s; --x: 160px; --y: -180px;">
+                    <div class="wing wing-left"></div>
+                    <div class="body-part"></div>
+                    <div class="wing wing-right"></div>
+                </div>
+                <div class="butterfly" style="--delay: 0.8s; --x: -200px; --y: 50px;">
+                    <div class="wing wing-left"></div>
+                    <div class="body-part"></div>
+                    <div class="wing wing-right"></div>
+                </div>
+                <div class="butterfly" style="--delay: 1.2s; --x: 190px; --y: 80px;">
+                    <div class="wing wing-left"></div>
+                    <div class="body-part"></div>
+                    <div class="wing wing-right"></div>
+                </div>
+                <div class="butterfly" style="--delay: 1.6s; --x: -100px; --y: -260px;">
+                    <div class="wing wing-left"></div>
+                    <div class="body-part"></div>
+                    <div class="wing wing-right"></div>
+                </div>
+                <div class="butterfly" style="--delay: 2s; --x: 80px; --y: -280px;">
+                    <div class="wing wing-left"></div>
+                    <div class="body-part"></div>
+                    <div class="wing wing-right"></div>
+                </div>
+                <div class="butterfly" style="--delay: 0.6s; --x: -240px; --y: -80px;">
+                    <div class="wing wing-left"></div>
+                    <div class="body-part"></div>
+                    <div class="wing wing-right"></div>
+                </div>
+            </div>
+            <!-- Floating light particles -->
+            <div class="floating-lights" id="door-lights" aria-hidden="true"></div>
+            <!-- Door element -->
+            <div id="the-door" role="button" tabindex="0" aria-label="Click to enter your purple galaxy">
+                <div class="door-frame">
+                    <div class="door-panel">
+                        <div class="door-glow"></div>
+                        <h2 class="door-title" style="font-family: var(--font-handwritten);">Welcome Home</h2>
+                        <div class="door-handle"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="door-cta">Click to enter</p>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MAIN CONTENT — All Chapters
+         ============================================ -->
+    <main id="main-content" class="hidden" role="main">
+
+        <!-- ==========================================
+             CHAPTER 1 — A Sky Painted Purple
+             ========================================== -->
+        <section id="chapter-1" class="chapter chapter-galaxy" aria-label="Chapter 1: A Sky Painted Purple">
+            <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+            <div class="aurora-layer" aria-hidden="true"></div>
+            <div class="chapter-content center-content">
+                <h1 class="chapter-title reveal">A Sky Painted Purple</h1>
+                <div class="chapter-messages">
+                    <p class="message reveal" data-delay="600">"Some places are built with bricks."</p>
+                    <p class="message reveal" data-delay="1200">"Some are built with memories."</p>
+                    <p class="message reveal" data-delay="1800">"This one was built with love."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 2 — Seven Lights
+             ========================================== -->
+        <section id="chapter-2" class="chapter" aria-label="Chapter 2: Seven Lights">
+            <div class="chapter-content">
+                <h1 class="chapter-title reveal">Seven Lights</h1>
+                <div class="lanterns-container">
+                    <!-- Lantern: Hope -->
+                    <div class="lantern reveal" data-quality="Hope" role="button" tabindex="0"
+                        aria-label="Lantern of Hope — click to reveal message">
+                        <div class="lantern-body">
+                            <div class="lantern-top"></div>
+                            <div class="lantern-glass">
+                                <div class="lantern-flame"></div>
+                            </div>
+                            <div class="lantern-bottom"></div>
+                            <div class="lantern-glow-orb"></div>
+                            <span class="lantern-label">Hope</span>
+                        </div>
+                        <div class="lantern-message glass">
+                            <p>Even in the darkest night, there is always a star waiting to guide you home. Hold on to
+                                hope — it has never let you down.</p>
+                        </div>
+                    </div>
+                    <!-- Lantern: Dreams -->
+                    <div class="lantern reveal" data-quality="Dreams" role="button" tabindex="0"
+                        aria-label="Lantern of Dreams — click to reveal message">
+                        <div class="lantern-body">
+                            <div class="lantern-top"></div>
+                            <div class="lantern-glass">
+                                <div class="lantern-flame"></div>
+                            </div>
+                            <div class="lantern-bottom"></div>
+                            <div class="lantern-glow-orb"></div>
+                            <span class="lantern-label">Dreams</span>
+                        </div>
+                        <div class="lantern-message glass">
+                            <p>Your dreams are not too big. They are exactly the right size for someone as extraordinary
+                                as you. Keep reaching.</p>
+                        </div>
+                    </div>
+                    <!-- Lantern: Kindness -->
+                    <div class="lantern reveal" data-quality="Kindness" role="button" tabindex="0"
+                        aria-label="Lantern of Kindness — click to reveal message">
+                        <div class="lantern-body">
+                            <div class="lantern-top"></div>
+                            <div class="lantern-glass">
+                                <div class="lantern-flame"></div>
+                            </div>
+                            <div class="lantern-bottom"></div>
+                            <div class="lantern-glow-orb"></div>
+                            <span class="lantern-label">Kindness</span>
+                        </div>
+                        <div class="lantern-message glass">
+                            <p>The kindness you give so freely comes back to you in ways you cannot always see. The
+                                world feels your warmth.</p>
+                        </div>
+                    </div>
+                    <!-- Lantern: Curiosity -->
+                    <div class="lantern reveal" data-quality="Curiosity" role="button" tabindex="0"
+                        aria-label="Lantern of Curiosity — click to reveal message">
+                        <div class="lantern-body">
+                            <div class="lantern-top"></div>
+                            <div class="lantern-glass">
+                                <div class="lantern-flame"></div>
+                            </div>
+                            <div class="lantern-bottom"></div>
+                            <div class="lantern-glow-orb"></div>
+                            <span class="lantern-label">Curiosity</span>
+                        </div>
+                        <div class="lantern-message glass">
+                            <p>Never stop wondering. Never stop asking. The most beautiful discoveries are made by
+                                hearts that stay curious.</p>
+                        </div>
+                    </div>
+                    <!-- Lantern: Strength -->
+                    <div class="lantern reveal" data-quality="Strength" role="button" tabindex="0"
+                        aria-label="Lantern of Strength — click to reveal message">
+                        <div class="lantern-body">
+                            <div class="lantern-top"></div>
+                            <div class="lantern-glass">
+                                <div class="lantern-flame"></div>
+                            </div>
+                            <div class="lantern-bottom"></div>
+                            <div class="lantern-glow-orb"></div>
+                            <span class="lantern-label">Strength</span>
+                        </div>
+                        <div class="lantern-message glass">
+                            <p>You have survived every difficult day so far. That is not luck — that is strength. And it
+                                lives inside you always.</p>
+                        </div>
+                    </div>
+                    <!-- Lantern: Comfort -->
+                    <div class="lantern reveal" data-quality="Comfort" role="button" tabindex="0"
+                        aria-label="Lantern of Comfort — click to reveal message">
+                        <div class="lantern-body">
+                            <div class="lantern-top"></div>
+                            <div class="lantern-glass">
+                                <div class="lantern-flame"></div>
+                            </div>
+                            <div class="lantern-bottom"></div>
+                            <div class="lantern-glow-orb"></div>
+                            <span class="lantern-label">Comfort</span>
+                        </div>
+                        <div class="lantern-message glass">
+                            <p>You deserve a place where you can simply breathe. Where you can just be. This is that
+                                place. Rest here as long as you need.</p>
+                        </div>
+                    </div>
+                    <!-- Lantern: Courage -->
+                    <div class="lantern reveal" data-quality="Courage" role="button" tabindex="0"
+                        aria-label="Lantern of Courage — click to reveal message">
+                        <div class="lantern-body">
+                            <div class="lantern-top"></div>
+                            <div class="lantern-glass">
+                                <div class="lantern-flame"></div>
+                            </div>
+                            <div class="lantern-bottom"></div>
+                            <div class="lantern-glow-orb"></div>
+                            <span class="lantern-label">Courage</span>
+                        </div>
+                        <div class="lantern-message glass">
+                            <p>Courage is not the absence of fear. It is choosing to move forward even when your hands
+                                are shaking. You do this every day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 3 — Constellations of Memories
+             ========================================== -->
+        <section id="chapter-3" class="chapter" aria-label="Chapter 3: Constellations of Memories">
+            <div class="chapter-content">
+                <h1 class="chapter-title reveal">Constellations of Memories</h1>
+                <div class="polaroids-container">
+
+                    <!--
+                        ✏️ HOW TO ADD YOUR PHOTOS:
+                        1. Place your photo in the assets/images/ folder
+                        2. Replace the style="background:..." with:
+                           <img src="assets/images/your-photo.jpg" alt="description" loading="lazy">
+                        3. Update the caption and back text with your memory
+                    -->
+
+                    <!-- Polaroid 1 -->
+                    <div class="polaroid reveal" role="button" tabindex="0" aria-label="Memory photo 1 — click to flip">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-image">
+                                    <img src="assets/images/photo1.jpg" alt="Memory 1" loading="lazy">
+                                </div>
+                                <p class="polaroid-caption">The times we fight</p>
+                            </div>
+                            <div class="polaroid-back glass">
+                                <p class="memory-text">"Even when we fight and don't talk anymore, When something
+                                    happens i just feel secure to tell you about it."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 2 -->
+                    <div class="polaroid reveal" role="button" tabindex="0" aria-label="Memory photo 2 — click to flip">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-image">
+                                    <img src="assets/images/photo2.jpg" alt="Memory 2" loading="lazy"
+                                        class="photo-fit-2">
+                                </div>
+                                <p class="polaroid-caption">"Keep Fighting"</p>
+                            </div>
+                            <div class="polaroid-back glass">
+                                <p class="memory-text">"I know you are having hard time keeping studies and family
+                                    together , No matter what you are going through , I will be there with you"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 3 -->
+                    <div class="polaroid reveal" role="button" tabindex="0" aria-label="Memory photo 3 — click to flip">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-image">
+                                    <img src="assets/images/photo3.jpg" alt="Memory 3" loading="lazy">
+                                </div>
+                                <p class="polaroid-caption">You are not alone</p>
+                            </div>
+                            <div class="polaroid-back glass">
+                                <p class="memory-text">"Even we are at distant , We are here with you"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 4 -->
+                    <div class="polaroid reveal" role="button" tabindex="0" aria-label="Memory photo 4 — click to flip">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-image">
+                                    <img src="assets/images/photo4.jpg" alt="Memory 4" loading="lazy"
+                                        class="photo-fit-4">
+                                </div>
+                                <p class="polaroid-caption">You are the elder</p>
+                            </div>
+                            <div class="polaroid-back glass">
+                                <p class="memory-text">"It doesn't mean you have to keep all the hardship yourself."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 5 -->
+                    <div class="polaroid reveal" role="button" tabindex="0" aria-label="Memory photo 5 — click to flip">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-image">
+                                    <img src="assets/images/photo5.jpg" alt="Memory 5" loading="lazy"
+                                        class="photo-fit-5">
+                                </div>
+                                <p class="polaroid-caption">I am younger</p>
+                            </div>
+                            <div class="polaroid-back glass">
+                                <p class="memory-text">"It doesn't mean i want to grow without knowing the hardships.
+                                    Ohhh girll even though i am younger I am at an age that i can also handle things
+                                    with you"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 6 -->
+                    <div class="polaroid reveal" role="button" tabindex="0" aria-label="Memory photo 6 — click to flip">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-image">
+                                    <img src="assets/images/photo6.jpg" alt="Memory 6" loading="lazy"
+                                        class="photo-fit-6">
+                                </div>
+                                <p class="polaroid-caption">Soooo</p>
+                            </div>
+                            <div class="polaroid-back glass">
+                                <p class="memory-text">"Whatever you are going through , You can share with me , I will
+                                    be there for you even when the whole world is not there."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 4 — The Wishing Tree
+             ========================================== -->
+        <section id="chapter-4" class="chapter" aria-label="Chapter 4: The Wishing Tree">
+            <div class="chapter-content">
+                <h1 class="chapter-title reveal">The Wishing Tree</h1>
+                <p class="chapter-subtitle reveal">Click a leaf to reveal a wish</p>
+                <div class="wishing-tree-container">
+                    <!-- The tree is rendered via SVG + JS-generated leaves -->
+                    <div id="wishing-tree" class="reveal">
+                        <!-- SVG tree trunk and branches -->
+                        <svg class="tree-svg" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <!-- Trunk -->
+                            <path d="M230 600 Q225 500 220 450 Q210 380 240 320 Q250 290 250 260"
+                                stroke="url(#trunk-gradient)" stroke-width="28" fill="none" stroke-linecap="round" />
+                            <path d="M270 600 Q275 500 278 450 Q288 380 260 320 Q252 295 250 260"
+                                stroke="url(#trunk-gradient)" stroke-width="24" fill="none" stroke-linecap="round" />
+                            <!-- Main branches -->
+                            <path d="M250 320 Q200 280 150 260" stroke="url(#branch-gradient)" stroke-width="12"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M250 320 Q300 275 350 255" stroke="url(#branch-gradient)" stroke-width="12"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M250 280 Q180 230 120 200" stroke="url(#branch-gradient)" stroke-width="10"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M250 280 Q320 225 380 195" stroke="url(#branch-gradient)" stroke-width="10"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M250 260 Q210 200 170 160" stroke="url(#branch-gradient)" stroke-width="8"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M250 260 Q290 200 330 155" stroke="url(#branch-gradient)" stroke-width="8"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M250 240 Q230 170 200 120" stroke="url(#branch-gradient)" stroke-width="7"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M250 240 Q270 170 300 115" stroke="url(#branch-gradient)" stroke-width="7"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M250 220 Q250 160 250 80" stroke="url(#branch-gradient)" stroke-width="6"
+                                fill="none" stroke-linecap="round" />
+                            <!-- Sub-branches -->
+                            <path d="M150 260 Q130 240 100 240" stroke="url(#branch-gradient)" stroke-width="5"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M350 255 Q370 235 400 230" stroke="url(#branch-gradient)" stroke-width="5"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M120 200 Q90 185 65 180" stroke="url(#branch-gradient)" stroke-width="4"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M380 195 Q410 178 435 170" stroke="url(#branch-gradient)" stroke-width="4"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M170 160 Q145 135 120 125" stroke="url(#branch-gradient)" stroke-width="4"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M330 155 Q355 130 380 120" stroke="url(#branch-gradient)" stroke-width="4"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M200 120 Q175 95 155 75" stroke="url(#branch-gradient)" stroke-width="3"
+                                fill="none" stroke-linecap="round" />
+                            <path d="M300 115 Q325 90 345 70" stroke="url(#branch-gradient)" stroke-width="3"
+                                fill="none" stroke-linecap="round" />
+                            <!-- Gradients -->
+                            <defs>
+                                <linearGradient id="trunk-gradient" x1="0" y1="1" x2="0" y2="0">
+                                    <stop offset="0%" stop-color="#2a1040" />
+                                    <stop offset="100%" stop-color="#6b3fa0" />
+                                </linearGradient>
+                                <linearGradient id="branch-gradient" x1="0" y1="1" x2="0" y2="0">
+                                    <stop offset="0%" stop-color="#5a2d82" />
+                                    <stop offset="100%" stop-color="#9b72cf" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <!-- Leaves container — JS generates clickable leaves here -->
+                        <div id="leaves-container"></div>
+                        <!-- Tree glow -->
+                        <div class="tree-glow" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <!-- Affirmation popup -->
+                <div id="affirmation-popup" class="glass hidden" role="alert" aria-live="polite">
+                    <p id="affirmation-text"></p>
+                    <button id="close-affirmation" aria-label="Close affirmation">✕</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 5 — Birthday Under The Stars
+             ========================================== -->
+        <section id="chapter-5" class="chapter" aria-label="Chapter 5: Birthday Under The Stars">
+            <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+            <div id="floating-hearts-container" aria-hidden="true"></div>
+            <div class="chapter-content center-content">
+                <h1 class="chapter-title reveal">Birthday Under The Stars</h1>
+                <p class="chapter-subtitle reveal">Click the candles to make a wish ✨</p>
+                <div class="cake-container reveal">
+                    <div class="birthday-cake">
+                        <!-- Candles -->
+                        <div class="candles-row">
+                            <div class="candle" data-lit="true">
+                                <div class="flame">
+                                    <div class="flame-inner"></div>
+                                </div>
+                                <div class="candle-stick"></div>
+                            </div>
+                            <div class="candle" data-lit="true">
+                                <div class="flame">
+                                    <div class="flame-inner"></div>
+                                </div>
+                                <div class="candle-stick"></div>
+                            </div>
+                            <div class="candle" data-lit="true">
+                                <div class="flame">
+                                    <div class="flame-inner"></div>
+                                </div>
+                                <div class="candle-stick"></div>
+                            </div>
+                            <div class="candle" data-lit="true">
+                                <div class="flame">
+                                    <div class="flame-inner"></div>
+                                </div>
+                                <div class="candle-stick"></div>
+                            </div>
+                            <div class="candle" data-lit="true">
+                                <div class="flame">
+                                    <div class="flame-inner"></div>
+                                </div>
+                                <div class="candle-stick"></div>
+                            </div>
+                        </div>
+                        <!-- Cake layers -->
+                        <div class="cake-top">
+                            <div class="frosting-drip"></div>
+                            <div class="frosting-drip"></div>
+                            <div class="frosting-drip"></div>
+                            <div class="cake-decoration">22</div>
+                        </div>
+                        <div class="cake-middle">
+                            <div class="frosting-drip"></div>
+                            <div class="frosting-drip"></div>
+                            <div class="frosting-drip"></div>
+                            <div class="frosting-drip"></div>
+                        </div>
+                        <div class="cake-base">
+                            <div class="cake-pattern"></div>
+                        </div>
+                        <div class="cake-plate"></div>
+                    </div>
+                </div>
+                <p id="cake-message" class="hidden cake-wish-text">🎂 Happy Birthday! 🎂</p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 6 — Words That Found You
+             ========================================== -->
+        <section id="chapter-6" class="chapter" aria-label="Chapter 6: Words That Found You">
+            <div class="chapter-content">
+                <h1 class="chapter-title reveal">Words That Found You</h1>
+                <p class="chapter-subtitle reveal">Click a book in the library to open its pages</p>
+                <div class="magic-shop-scene reveal">
+                    <!-- Ambient room darken overlay -->
+                    <div id="room-darken-overlay" class="room-darken-overlay hidden" aria-hidden="true"></div>
+
+                    <!-- Cabin interior scene -->
+                    <div class="cabin" id="library-cabin">
+                        <!-- Window with rain -->
+                        <div class="cabin-window">
+                            <div class="window-frame">
+                                <div class="window-pane">
+                                    <div class="rain-container" id="rain-container" aria-hidden="true"></div>
+                                    <div class="moon"></div>
+                                </div>
+                                <div class="window-divider-h"></div>
+                                <div class="window-divider-v"></div>
+                            </div>
+                            <div class="window-sill"></div>
+                            <div class="sill-plant">
+                                <div class="pot"></div>
+                                <div class="plant-stem"></div>
+                                <div class="plant-leaf plant-leaf-1"></div>
+                                <div class="plant-leaf plant-leaf-2"></div>
+                                <div class="plant-leaf plant-leaf-3"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bookshelf -->
+                        <div class="bookshelf">
+                            <div class="shelf">
+                                <div class="book" style="--h: 55px; --c: #7b4daa;"></div>
+                                <div class="book" style="--h: 48px; --c: #9b72cf;"></div>
+                                <div class="book" style="--h: 60px; --c: #4a2d6e;"></div>
+                                <div class="book" style="--h: 45px; --c: #c8a2e8;"></div>
+                                <div class="book" style="--h: 52px; --c: #6b3fa0;"></div>
+                            </div>
+                            <div class="shelf">
+                                <div class="book" style="--h: 50px; --c: #8b5fbf;"></div>
+                                <div class="book" style="--h: 58px; --c: #3a1d5e;"></div>
+                                <div class="book" style="--h: 42px; --c: #b08fd8;"></div>
+                                <div class="book" style="--h: 55px; --c: #5a3a82;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Fireplace -->
+                        <div class="fireplace">
+                            <div class="fireplace-mantle"></div>
+                            <div class="fireplace-opening">
+                                <div class="fire">
+                                    <div class="fire-flame flame-1"></div>
+                                    <div class="fire-flame flame-2"></div>
+                                    <div class="fire-flame flame-3"></div>
+                                    <div class="fire-ember"></div>
+                                    <div class="fire-ember"></div>
+                                    <div class="fire-ember"></div>
+                                </div>
+                                <div class="fire-log"></div>
+                                <div class="fire-log fire-log-2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Seven Floating Magical Books in Semicircle -->
+                        <div class="floating-books-semicircle" id="books-semicircle" role="region"
+                            aria-label="Library of floating books">
+                            <!-- 1. RM -->
+                            <!-- Replace this placeholder with a verified public quote from RM -->
+                            <div class="floating-book-item" data-member="rm"
+                                style="--book-color: #6b3fa0; --float-delay: 0s;" role="button" tabindex="0"
+                                aria-label="Open RM's Book of Words">
+                                <div class="book-cover">
+                                    <div class="silver-border"></div>
+                                    <svg class="constellation-icon" viewBox="0 0 40 40" aria-hidden="true">
+                                        <path d="M20 5 L23 15 L33 13 L25 20 L30 30 L20 24 L10 30 L15 20 L7 13 L17 15 Z"
+                                            fill="none" stroke="currentColor" stroke-width="1.5" />
+                                    </svg>
+                                    <span class="member-name">RM</span>
+                                    <div class="silver-filigree"></div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Jin -->
+                            <!-- Replace this placeholder with a verified public quote from Jin -->
+                            <div class="floating-book-item" data-member="jin"
+                                style="--book-color: #8b5fbf; --float-delay: 0.4s;" role="button" tabindex="0"
+                                aria-label="Open Jin's Book of Words">
+                                <div class="book-cover">
+                                    <div class="silver-border"></div>
+                                    <svg class="constellation-icon" viewBox="0 0 40 40" aria-hidden="true">
+                                        <circle cx="20" cy="10" r="2" fill="currentColor" />
+                                        <circle cx="30" cy="20" r="2" fill="currentColor" />
+                                        <circle cx="20" cy="30" r="2" fill="currentColor" />
+                                        <circle cx="10" cy="20" r="2" fill="currentColor" />
+                                        <path d="M20 10 L30 20 L20 30 L10 20 Z" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" />
+                                    </svg>
+                                    <span class="member-name">Jin</span>
+                                    <div class="silver-filigree"></div>
+                                </div>
+                            </div>
+
+                            <!-- 3. SUGA -->
+                            <!-- Replace this placeholder with a verified public quote from SUGA -->
+                            <div class="floating-book-item" data-member="suga"
+                                style="--book-color: #4a2d6e; --float-delay: 0.8s;" role="button" tabindex="0"
+                                aria-label="Open SUGA's Book of Words">
+                                <div class="book-cover">
+                                    <div class="silver-border"></div>
+                                    <svg class="constellation-icon" viewBox="0 0 40 40" aria-hidden="true">
+                                        <path d="M10 10 L20 30 L30 10 M15 20 L25 20" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" />
+                                    </svg>
+                                    <span class="member-name">SUGA</span>
+                                    <div class="silver-filigree"></div>
+                                </div>
+                            </div>
+
+                            <!-- 4. j-hope -->
+                            <!-- Replace this placeholder with a verified public quote from j-hope -->
+                            <div class="floating-book-item" data-member="jhope"
+                                style="--book-color: #9b72cf; --float-delay: 1.2s;" role="button" tabindex="0"
+                                aria-label="Open j-hope's Book of Words">
+                                <div class="book-cover">
+                                    <div class="silver-border"></div>
+                                    <svg class="constellation-icon" viewBox="0 0 40 40" aria-hidden="true">
+                                        <circle cx="20" cy="20" r="8" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" />
+                                        <path d="M20 5 L20 10 M20 30 L20 35 M5 20 L10 20 M30 20 L35 20"
+                                            stroke="currentColor" stroke-width="1.5" />
+                                    </svg>
+                                    <span class="member-name">j-hope</span>
+                                    <div class="silver-filigree"></div>
+                                </div>
+                            </div>
+
+                            <!-- 5. Jimin -->
+                            <!-- Replace this placeholder with a verified public quote from Jimin -->
+                            <div class="floating-book-item" data-member="jimin"
+                                style="--book-color: #7b4daa; --float-delay: 1.6s;" role="button" tabindex="0"
+                                aria-label="Open Jimin's Book of Words">
+                                <div class="book-cover">
+                                    <div class="silver-border"></div>
+                                    <svg class="constellation-icon" viewBox="0 0 40 40" aria-hidden="true">
+                                        <path
+                                            d="M20 8 C12 8 8 16 8 20 C8 26 14 32 20 32 C26 32 32 26 32 20 C32 16 28 8 20 8 Z"
+                                            fill="none" stroke="currentColor" stroke-width="1.5" />
+                                    </svg>
+                                    <span class="member-name">Jimin</span>
+                                    <div class="silver-filigree"></div>
+                                </div>
+                            </div>
+
+                            <!-- 6. V -->
+                            <!-- Replace this placeholder with a verified public quote from V -->
+                            <div class="floating-book-item" data-member="v"
+                                style="--book-color: #5a3a82; --float-delay: 2.0s;" role="button" tabindex="0"
+                                aria-label="Open V's Book of Words">
+                                <div class="book-cover">
+                                    <div class="silver-border"></div>
+                                    <svg class="constellation-icon" viewBox="0 0 40 40" aria-hidden="true">
+                                        <polygon points="20,6 25,16 35,20 25,24 20,34 15,24 5,20 15,16" fill="none"
+                                            stroke="currentColor" stroke-width="1.5" />
+                                    </svg>
+                                    <span class="member-name">V</span>
+                                    <div class="silver-filigree"></div>
+                                </div>
+                            </div>
+
+                            <!-- 7. Jungkook -->
+                            <!-- Replace this placeholder with a verified public quote from Jungkook -->
+                            <div class="floating-book-item" data-member="jungkook"
+                                style="--book-color: #3a1d5e; --float-delay: 2.4s;" role="button" tabindex="0"
+                                aria-label="Open Jungkook's Book of Words">
+                                <div class="book-cover">
+                                    <div class="silver-border"></div>
+                                    <svg class="constellation-icon" viewBox="0 0 40 40" aria-hidden="true">
+                                        <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" />
+                                        <path d="M12 12 L28 28 M28 12 L12 28" stroke="currentColor" stroke-width="1" />
+                                    </svg>
+                                    <span class="member-name">Jungkook</span>
+                                    <div class="silver-filigree"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Table candle -->
+                        <div class="table-candle">
+                            <div class="candle-holder"></div>
+                            <div class="table-candle-stick"></div>
+                            <div class="table-flame">
+                                <div class="table-flame-inner"></div>
+                            </div>
+                        </div>
+
+                        <!-- Warm lighting overlay -->
+                        <div class="warm-glow" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- Opened Book Overlay/Modal -->
+                    <div id="book-modal" class="book-modal hidden" role="dialog" aria-modal="true"
+                        aria-labelledby="modal-member-name">
+                        <div class="book-modal-backdrop" id="modal-backdrop"></div>
+                        <div class="open-book-container">
+                            <button id="close-book-btn" class="close-book-btn" aria-label="Close book">✕</button>
+
+                            <!-- 3D Opened Book -->
+                            <div class="open-book-wrapper">
+                                <div class="open-book 3d-book" id="open-book-element">
+                                    <div class="book-page page-left">
+                                        <div class="page-corner-decor"></div>
+                                        <div class="member-header">
+                                            <div class="member-symbol" id="modal-member-symbol"></div>
+                                            <h3 class="member-title" id="modal-member-name">RM</h3>
+                                        </div>
+                                        <div class="book-divider"></div>
+                                        <p class="book-chapter-subtitle">Words That Found You</p>
+                                    </div>
+                                    <div class="book-spine-shadow"></div>
+                                    <div class="book-page page-right">
+                                        <div class="page-corner-decor"></div>
+
+                                        <!-- Dynamic Typewriter Quote Container -->
+                                        <div class="quote-content">
+                                            <p class="quote-mark open-mark">“</p>
+                                            <div id="quote-typewriter" class="quote-typewriter-text" aria-live="polite">
+                                            </div>
+                                            <p class="quote-mark close-mark">”</p>
+                                        </div>
+
+                                        <!-- Magical particles & butterflies container -->
+                                        <div id="quote-effects-layer" class="quote-effects-layer" aria-hidden="true">
+                                        </div>
+
+                                        <!-- Required Note -->
+                                        <div class="book-footnote">
+                                            Publicly shared words that have inspired countless people.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 7 — Our Journey
+             ========================================== -->
+        <section id="chapter-7" class="chapter" aria-label="Chapter 7: Our Journey">
+            <div class="chapter-content">
+                <h1 class="chapter-title reveal">Our Journey</h1>
+                <div class="timeline">
+
+                    <!--
+                        ✏️ HOW TO CUSTOMIZE MILESTONES:
+                        1. Change the year/date text
+                        2. Change the milestone title
+                        3. Change the description paragraph
+                        4. Add or remove milestones by copying/deleting these blocks
+                    -->
+
+                    <div class="timeline-line" aria-hidden="true"></div>
+
+                    <!-- Milestone 1 -->
+                    <div class="milestone reveal" role="button" tabindex="0"
+                        aria-label="Milestone — click to highlight">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-card glass">
+                            <!-- ✏️ EDITABLE -->
+                            <span class="milestone-date">A Beautiful Day</span>
+                            <h3 class="milestone-title">When We Laughed Together</h3>
+                            <p class="milestone-desc">Really miss those days we were home together with mom and dad
+                                eating food cooked by dad and sitting in the dining table sharing moments together.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="milestone milestone-right reveal" role="button" tabindex="0"
+                        aria-label="Milestone — click to highlight">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-card glass">
+                            <span class="milestone-date">An Unforgettable Day</span>
+                            <h3 class="milestone-title">The day you made me realize My worth</h3>
+                            <p class="milestone-desc">If I remember clearly it was my 14 or 15th bday you gave me
+                                surpise birthady . It was so good that even know i remember everything. I don't know
+                                whether you remeber or not you gave me a hand written letter that day which is still
+                                with me carrying in my dairy and When i am at my lowest and environment it self feels
+                                heavy, I read that letter I don't know how it give me a strenghth that make me feel
+                                awake again .</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="milestone reveal" role="button" tabindex="0"
+                        aria-label="Milestone — click to highlight">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-card glass">
+                            <span class="milestone-date">A Grateful Day</span>
+                            <h3 class="milestone-title">The Day You Helped Me</h3>
+                            <p class="milestone-desc">Not so long before I called you a day saying everything feels
+                                heavy that day you stayed with me and made me feel alive again.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 4 -->
+                    <div class="milestone milestone-right reveal" role="button" tabindex="0"
+                        aria-label="Milestone — click to highlight">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-card glass">
+                            <span class="milestone-date">A Special Day</span>
+                            <h3 class="milestone-title">The Moment I Realized How Lucky I Am</h3>
+                            <p class="milestone-desc">Earlier I didn't realize how important you were , but now i can
+                                say that you are one of the most special person in my life , you are like my second
+                                mother.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 5 -->
+                    <div class="milestone reveal" role="button" tabindex="0"
+                        aria-label="Milestone — click to highlight">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-card glass">
+                            <span class="milestone-date">A Quiet Day</span>
+                            <h3 class="milestone-title">Our Secret Language</h3>
+                            <p class="milestone-desc">ACtually I know you are suffering so much but i just don't know
+                                how to make you at ease, But I can promise that I can be a person to whom you can share
+                                everything.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 6 -->
+                    <div class="milestone milestone-right reveal" role="button" tabindex="0"
+                        aria-label="Milestone — click to highlight">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-card glass">
+                            <span class="milestone-date">Today</span>
+                            <h3 class="milestone-title">Happy 22nd Birthday 💜</h3>
+                            <p class="milestone-desc">Happy birthday to my sweet elder sister . May happiness find you
+                                and embrace you today and everyday. I love you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 8 — The Letter
+             ========================================== -->
+        <section id="chapter-8" class="chapter chapter-letter" aria-label="Chapter 8: The Letter">
+            <div class="chapter-content center-content">
+                <h1 class="chapter-title reveal">The Letter</h1>
+                <div class="envelope-container reveal">
+                    <!-- Envelope -->
+                    <div id="envelope" role="button" tabindex="0" aria-label="Click to open the letter">
+                        <div class="envelope-back"></div>
+                        <div class="envelope-flap">
+                            <div class="wax-seal">💜</div>
+                        </div>
+                        <div class="envelope-front"></div>
+                        <!-- Silver ribbon -->
+                        <div class="silver-ribbon"></div>
+                        <div class="silver-ribbon silver-ribbon-2"></div>
+                    </div>
+                    <p class="envelope-cta">Click to open</p>
+                </div>
+            </div>
+
+            <!-- Letter Overlay (Full Screen Comfortable Reading Modal) -->
+            <div id="letter-container" class="hidden" role="dialog" aria-modal="true" aria-label="Heartfelt Letter">
+                <div class="letter-paper">
+                    <button id="close-letter-top" class="letter-close-icon" aria-label="Close letter"
+                        title="Close letter">&times;</button>
+
+                    <div class="letter-header">
+                        <div class="letter-seal-icon">💜</div>
+                        <h2 class="letter-title">To My Dearest Sister</h2>
+                        <span class="letter-date">On your 22nd birthday</span>
+                    </div>
+
+                    <div class="letter-body">
+                        <p>Dear Sister,</p>
+                        <p>I know this is so difficult to read but i wanna tell you that how much i love you. You are
+                            the kind of person I started to admire . I know you have so many admires But Make sure you
+                            don't give my place to anyone.</p>
+                        <p>I know you miss dad so much at this moment and every time . I am sure about one thing he will
+                            be very proud of you.Proud of you the way you are, proud of you for who you are going to be.
+                            He will be doing fine there so enjoy your life girl. I know that one thing you are doing is
+                            for making them proud , But at that moment don't forget enjoy the little happiness happening
+                            in your life.</p>
+                        <p>I know that you fighting against everything in your mind . Although you are in a relationship
+                            , you have to care about you some moree. Enik entha enganya pareyende arilla i know he will
+                            be with you no matter what but enthelu undengil nee parayanm ennod njn cheruth aanengil
+                            koode i am at an age that i can understand things. So don't hide things </p>
+                        <p>Achuuu enik enthokeya parayande enn arilla but this big women will be here if you need a hug.
+                        </p>
+                        <p class="letter-signature">With all my love,<br><span class="sig-name">Your Little Sister
+                                💜</span></p>
+                    </div>
+
+                    <div class="letter-footer">
+                        <button id="close-letter" class="glass close-letter-btn" aria-label="Close letter">Fold the
+                            letter ✉</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ENDING
+             ========================================== -->
+        <section id="ending" class="chapter" aria-label="Ending">
+            <div class="chapter-content center-content">
+                <div class="ending-heart reveal" aria-hidden="true">💜</div>
+                <div class="ending-messages">
+                    <p class="ending-line reveal" data-delay="0">"Some gifts fade."</p>
+                    <p class="ending-line reveal" data-delay="800">"Some memories stay."</p>
+                    <p class="ending-line reveal" data-delay="1600">"I hope this little world reminds you that no matter
+                        where life takes us..."</p>
+                    <p class="ending-line reveal" data-delay="2400">"...you will always have a home in my heart."</p>
+                </div>
+                <div class="final-card reveal" data-delay="4000">
+                    <div class="final-emoji">💜</div>
+                    <h2 class="final-title">Happy 22nd Birthday.</h2>
+                    <p class="final-subtitle">With all my love,</p>
+                    <p class="final-signature">Your Little Sister.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
